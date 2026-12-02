@@ -133,7 +133,14 @@ def fetch_event(ctx, cfg: dict, name: str) -> dict | None:
 
 
 def slots_of(ev: dict) -> int:
-    return int((ev.get("eventSlotsAvailability") or {}).get("availableSlots") or 0)
+    """Vagas disponíveis. availableSlots=null (sem limite, 'Vagas: Livre') conta como aberto."""
+    a = ev.get("eventSlotsAvailability")
+    if not a:
+        return 0
+    n = a.get("availableSlots")
+    if n is None:
+        return 0 if a.get("isEligible") is False else 999
+    return int(n)
 
 
 def register_via_ui(ctx, cfg: dict, ev: dict, name: str) -> None:
