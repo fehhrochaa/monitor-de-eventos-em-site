@@ -264,7 +264,6 @@ def main() -> None:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(storage_state=storage)
         try:
-            ctx.new_page().goto(cfg["events_url"], wait_until="domcontentloaded", timeout=45000)  # aquece cookies
             expired = False
             while True:
                 for target in pending():
