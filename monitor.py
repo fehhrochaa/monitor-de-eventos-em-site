@@ -135,8 +135,8 @@ def fetch_event(ctx, cfg: dict, name: str) -> dict | None:
 def slots_of(ev: dict) -> int:
     """Vagas disponíveis. availableSlots=null (sem limite, 'Vagas: Livre') conta como aberto."""
     a = ev.get("eventSlotsAvailability")
-    if not a:
-        return 0
+    if not a:  # sem controle de vagas informado pelo site: trata como aberto
+        return 999
     n = a.get("availableSlots")
     if n is None:
         return 0 if a.get("isEligible") is False else 999
@@ -218,6 +218,9 @@ def check_once(ctx, cfg: dict, target: dict, state: dict, dry_run: bool) -> None
     prev = state.get("last_slots")
     state["last_slots"] = slots
     if slots <= 0:
+        state.pop("failures", None)
+        return
+    if state.get("failures", 0) >= 3:  # já tentei 3x sem sucesso; não insisto a cada 5 min
         return
 
     link = cfg["events_url"]
