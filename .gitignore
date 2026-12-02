@@ -1,0 +1,16 @@
+# segredos e estado local
+config.json
+storage_state.json
+state.json
+artifacts/
+.venv/
+__pycache__/
+
+# arquivos da extensão do Chrome (não fazem parte deste repositório)
+EXTENSION.md
+apps-script-email.gs
+background.js
+icon.png
+manifest.json
+popup.html
+popup.js

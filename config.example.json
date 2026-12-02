@@ -1,0 +1,11 @@
+{
+  "events_url": "https://SEU-SITE/pagina-de-eventos",
+  "events": [
+    { "name": "NOME DO EVENTO", "auto_register": true }
+  ],
+  "auto_register": true,
+  "view_button_text": "Ver evento",
+  "register_button_text": "Me cadastrar",
+  "poll_interval_seconds": 25,
+  "run_seconds": 270
+}
