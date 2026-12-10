@@ -262,7 +262,6 @@ def main() -> None:
     evstates = state.setdefault("events", {})
     for st in evstates.values():  # reconfere pela API a cada execução (inscrição pode ter sido cancelada no site)
         st.pop("registered", None)
-        st.pop("failures", None)
     pending = lambda: [t for t in cfg["events"] if not evstates.get(norm(t["name"]), {}).get("registered")]
     storage = os.environ.get("SESSION_STATE_FILE", str(HERE / "storage_state.json"))
     if not Path(storage).exists():
