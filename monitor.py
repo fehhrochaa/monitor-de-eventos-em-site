@@ -260,11 +260,10 @@ def main() -> None:
     state = load_state()
     state.pop("registered", None)  # formato antigo (um evento só)
     evstates = state.setdefault("events", {})
+    for st in evstates.values():  # reconfere pela API a cada execução (inscrição pode ter sido cancelada no site)
+        st.pop("registered", None)
+        st.pop("failures", None)
     pending = lambda: [t for t in cfg["events"] if not evstates.get(norm(t["name"]), {}).get("registered")]
-    if not pending():
-        log("já inscrito em todos; nada a fazer")
-        return
-
     storage = os.environ.get("SESSION_STATE_FILE", str(HERE / "storage_state.json"))
     if not Path(storage).exists():
         sys.exit("storage_state.json não encontrado. Rode login.py primeiro.")
